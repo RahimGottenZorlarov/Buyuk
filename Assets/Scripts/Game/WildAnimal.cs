@@ -78,8 +78,13 @@ namespace Duello
             {
                 _visual = existing;
                 _anim = existing.GetComponentInChildren<Animator>(true);
-                if (_anim != null) { _anim.applyRootMotion = false; _anim.cullingMode = AnimatorCullingMode.CullUpdateTransforms; }
-                foreach (var smr in existing.GetComponentsInChildren<SkinnedMeshRenderer>(true)) smr.updateWhenOffscreen = false;
+                if (_anim != null) { _anim.applyRootMotion = false; _anim.cullingMode = AnimatorCullingMode.AlwaysAnimate; }
+                // Wolf FBX ham bounds 1cm oldugu icin updateWhenOffscreen=true sart, yoksa kamera kurdu gizler!
+                foreach (var smr in existing.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    smr.updateWhenOffscreen = true;
+                    smr.localBounds = new Bounds(Vector3.zero, Vector3.one * 4f);
+                }
                 AddAnimalHitZone();
                 return;
             }

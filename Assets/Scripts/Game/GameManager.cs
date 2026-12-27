@@ -186,8 +186,8 @@ namespace Duello
             var go = Instantiate(prefab, pos, Quaternion.Euler(0f, yaw, 0f));
             var sol = go.GetComponent<ArmySoldier>();
             var no = go.GetComponent<NetworkObject>();
-            if (sol != null) { sol.Team.Value = team; sol.ClassId.Value = (byte)cls; }
             no.Spawn(true);
+            if (sol != null) { sol.Team.Value = team; sol.ClassId.Value = (byte)cls; }
             _spawnedSoldiers.Add(no);
         }
 
@@ -213,29 +213,28 @@ namespace Duello
                     var go = Instantiate(SoldierPrefab, pos, Quaternion.Euler(0f, (float)(rng.NextDouble() * 360f), 0f));
                     var sol = go.GetComponent<ArmySoldier>();
                     var no = go.GetComponent<NetworkObject>();
-                    if (sol != null) { sol.Team.Value = 2; sol.ClassId.Value = (byte)cls; }
                     no.Spawn(true);
+                    if (sol != null) { sol.Team.Value = 2; sol.ClassId.Value = (byte)cls; }
                     _spawnedAnimals.Add(no);
                 }
             }
 
-            // Haritanin oynanabilir alanina HOMOJEN olarak 16 adet Boz Kurt dagit (340..660m -> cikar cikmaz etrafta gorunurler!)
+            // Haritanin oynanabilir alanina HOMOJEN olarak 16 adet Boz Kurt dagit (350..650m)
             if (AnimalPrefab != null)
             {
                 for (int gz = 0; gz < 4; gz++)
                 {
                     for (int gx = 0; gx < 4; gx++)
                     {
-                        float wx = Mathf.Lerp(350f, 650f, (gx + 0.5f) / 4f) + (float)(rng.NextDouble() * 34.0 - 17.0);
-                        float wz = Mathf.Lerp(350f, 650f, (gz + 0.5f) / 4f) + (float)(rng.NextDouble() * 34.0 - 17.0);
-                        // Kale avlusunun icinden disari it
+                        float wx = Mathf.Lerp(360f, 640f, (gx + 0.5f) / 4f) + (float)(rng.NextDouble() * 28.0 - 14.0);
+                        float wz = Mathf.Lerp(360f, 640f, (gz + 0.5f) / 4f) + (float)(rng.NextDouble() * 28.0 - 14.0);
                         if (Vector2.Distance(new Vector2(wx, wz), new Vector2(330, 650)) < 26f) wx += 32f;
                         var pos = new Vector3(wx, SampleGround(new Vector3(wx, 0f, wz)), wz);
                         var go = Instantiate(AnimalPrefab, pos, Quaternion.Euler(0f, (float)(rng.NextDouble() * 360f), 0f));
                         var wa = go.GetComponent<WildAnimal>();
                         var no = go.GetComponent<NetworkObject>();
-                        if (wa != null) wa.KindId.Value = (byte)AnimalKind.Wolf;
                         no.Spawn(true);
+                        if (wa != null) wa.KindId.Value = (byte)AnimalKind.Wolf;
                         _spawnedAnimals.Add(no);
                     }
                 }

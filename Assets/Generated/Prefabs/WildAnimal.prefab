@@ -215,9 +215,65 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4936709991354004680, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: eb62372c4af4ff04f8d319b99e37798f, type: 2}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4902807386723788961, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -225,6 +281,34 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
       propertyPath: m_Name
       value: Wolf_with_Animations
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4568626439032415913, guid: 802cda9f295cb554b8642ee113c0476b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -263,7 +347,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 70aad3ebd5a5e2d4d88d233b1aca09fd, type: 2}
-  m_CullingMode: 1
+  m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0

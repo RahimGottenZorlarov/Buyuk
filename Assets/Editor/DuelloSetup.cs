@@ -1102,9 +1102,12 @@ namespace Duello.EditorTools
                     var anim = inst.GetComponentInChildren<Animator>() ?? inst.AddComponent<Animator>();
                     anim.runtimeAnimatorController = ac;
                     anim.applyRootMotion = false;
-                    anim.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+                    anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                     foreach (var smr in inst.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                        smr.updateWhenOffscreen = false;
+                    {
+                        smr.updateWhenOffscreen = true;
+                        smr.localBounds = new Bounds(Vector3.zero, Vector3.one * 4f);
+                    }
 
                     Debug.Log($"[DuelloSetup] Gercekci Kurt baglandi! Klipler ({allClips.Count}): " + string.Join(", ", allClips.Select(c => c.name)));
                 }
@@ -1648,42 +1651,46 @@ namespace Duello.EditorTools
             {
                 var skyMat = new Material(Shader.Find("Skybox/Panoramic"));
                 skyMat.SetTexture("_MainTex", hdr);
-                skyMat.SetFloat("_Exposure", 0.82f);     // Dogal, goz yormayan gokyuzu
+                skyMat.SetFloat("_Exposure", 0.60f);     // Patlak olmayan dogal gokyuzu
                 AssetDatabase.CreateAsset(skyMat, MatDir + "/DuelloSky.mat");
                 RenderSettings.skybox = skyMat;
             }
-            RenderSettings.ambientMode = AmbientMode.Skybox;
-            RenderSettings.ambientIntensity = 0.85f;
+            // HDRI Skybox ambient'i asiri parlaklik yapiyordu -> Trilight dengeli ortam isigina gec!
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.32f, 0.36f, 0.44f);
+            RenderSettings.ambientEquatorColor = new Color(0.26f, 0.25f, 0.22f);
+            RenderSettings.ambientGroundColor = new Color(0.12f, 0.11f, 0.09f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.58f, 0.64f, 0.70f);
+            RenderSettings.fogColor = new Color(0.50f, 0.56f, 0.62f);
             RenderSettings.fogDensity = 0.0018f;
 
             var sunGo = new GameObject("Sun");
             var light = sunGo.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.color = new Color(1f, 0.93f, 0.82f);
-            light.intensity = 1.25f;                     // Patlak parlaklik duzeltildi!
+            light.color = new Color(1f, 0.92f, 0.80f);
+            light.intensity = 0.92f;                     // Dengeli, goz yormayan gunisigi!
             light.shadows = LightShadows.Soft;
-            light.shadowStrength = 0.82f;
+            light.shadowStrength = 0.85f;
             sunGo.transform.rotation = Quaternion.Euler(34f, -38f, 0f);
             RenderSettings.sun = light;
 
             var volGo = new GameObject("GlobalPostProcess");
             var vol = volGo.AddComponent<Volume>();
             vol.isGlobal = true;
+            vol.priority = 100f;                         // DefaultVolumeProfile'i kesin ezsin!
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
             var tone = profile.Add<Tonemapping>(true);
             tone.mode.overrideState = true; tone.mode.value = TonemappingMode.ACES;
             var bloom = profile.Add<Bloom>(true);
-            bloom.threshold.overrideState = true; bloom.threshold.value = 1.3f;
-            bloom.intensity.overrideState = true; bloom.intensity.value = 0.08f;
+            bloom.threshold.overrideState = true; bloom.threshold.value = 1.4f;
+            bloom.intensity.overrideState = true; bloom.intensity.value = 0.04f;
             var vig = profile.Add<Vignette>(true);
-            vig.intensity.overrideState = true; vig.intensity.value = 0.20f;
+            vig.intensity.overrideState = true; vig.intensity.value = 0.22f;
             var colorAdj = profile.Add<ColorAdjustments>(true);
-            colorAdj.postExposure.overrideState = true; colorAdj.postExposure.value = -0.25f;
-            colorAdj.contrast.overrideState = true; colorAdj.contrast.value = 8f;
-            colorAdj.saturation.overrideState = true; colorAdj.saturation.value = 6f;
+            colorAdj.postExposure.overrideState = true; colorAdj.postExposure.value = -0.35f;
+            colorAdj.contrast.overrideState = true; colorAdj.contrast.value = 6f;
+            colorAdj.saturation.overrideState = true; colorAdj.saturation.value = 4f;
             AssetDatabase.CreateAsset(profile, UrpDir + "/DuelloPostProfile.asset");
             vol.sharedProfile = profile;
         }
