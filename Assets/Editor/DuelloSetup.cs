@@ -1306,8 +1306,18 @@ namespace Duello.EditorTools
             var go = Terrain.CreateTerrainGameObject(td);
             go.name = "DuelloTerrain";
             var tc = go.GetComponent<TerrainCollider>();
-            if (tc != null) { tc.terrainData = null; tc.terrainData = td; } // Agac CapsuleCollider'larini kesin yenile!
+            if (tc != null) { tc.terrainData = null; tc.terrainData = td; }
             var t = go.GetComponent<Terrain>();
+            // URP Terrain'de parlama/ayna yansimasini %100 kapat (mat dogal cim/toprak)
+            string tMatPath = MatDir + "/DuelloTerrainMat.mat";
+            var tMat = new Material(Shader.Find("Universal Render Pipeline/Terrain/Lit"));
+            tMat.SetFloat("_SpecularHighlights", 0f);
+            tMat.SetFloat("_EnvironmentReflections", 0f);
+            tMat.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+            tMat.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+            if (AssetDatabase.LoadAssetAtPath<Material>(tMatPath) != null) AssetDatabase.DeleteAsset(tMatPath);
+            AssetDatabase.CreateAsset(tMat, tMatPath);
+            t.materialTemplate = tMat;
             t.heightmapPixelError = 16f;
             t.treeDistance = 220f;
             t.treeBillboardDistance = 55f;
@@ -1396,6 +1406,28 @@ namespace Duello.EditorTools
             td.SetDetailLayer(0, 0, 0, map);
         }
 
+        static Texture2D GetOrCreateMatteMaskMap()
+        {
+            // URP Terrain Lit, maskMap yoksa JPG diffuse'in alpha=1 degerini Smoothness=1 (AYNA!) sanir.
+            // R=0 (metallic), G=255 (AO), B=0, A=5 (smoothness=0.02 -> %100 MAT zemin!)
+            string p = TerrainDir + "/TerrainMatteMask.png";
+            if (!File.Exists(p))
+            {
+                var tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+                var c = new Color32(0, 255, 0, 5);
+                var cols = new Color32[16];
+                for (int i = 0; i < 16; i++) cols[i] = c;
+                tex.SetPixels32(cols);
+                tex.Apply();
+                File.WriteAllBytes(p, tex.EncodeToPNG());
+                UnityEngine.Object.DestroyImmediate(tex);
+                AssetDatabase.ImportAsset(p);
+                var ti = AssetImporter.GetAtPath(p) as TextureImporter;
+                if (ti != null) { ti.sRGBTexture = false; ti.SaveAndReimport(); }
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+        }
+
         static TerrainLayer MakeTerrainLayer(string id, float tileSize)
         {
             string path = $"{TerrainDir}/TL_{id}.terrainlayer";
@@ -1403,8 +1435,10 @@ namespace Duello.EditorTools
             {
                 diffuseTexture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PhRoot}/Textures/{id}/{id}_Diffuse.jpg"),
                 normalMapTexture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{PhRoot}/Textures/{id}/{id}_nor_gl.jpg"),
+                maskMapTexture = GetOrCreateMatteMaskMap(),
                 tileSize = new Vector2(tileSize, tileSize),
-                smoothness = 0.15f
+                smoothness = 0.02f,
+                metallic = 0f
             };
             AssetDatabase.CreateAsset(tl, path);
             return tl;

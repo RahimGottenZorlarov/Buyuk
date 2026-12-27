@@ -9,12 +9,12 @@ TerrainLayer:
   m_Name: TL_brown_mud_leaves_01
   m_DiffuseTexture: {fileID: 2800000, guid: e47354f5c30088a4ca11cf35a6e42f8c, type: 3}
   m_NormalMapTexture: {fileID: 2800000, guid: 41006e043d7c1034c8e609165ea30f49, type: 3}
-  m_MaskMapTexture: {fileID: 0}
+  m_MaskMapTexture: {fileID: 2800000, guid: e4af94e741ff19643aaee8f2c65b085c, type: 3}
   m_TileSize: {x: 10, y: 10}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}
   m_Metallic: 0
-  m_Smoothness: 0.15
+  m_Smoothness: 0.02
   m_NormalScale: 1
   m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
   m_DiffuseRemapMax: {x: 1, y: 1, z: 1, w: 1}

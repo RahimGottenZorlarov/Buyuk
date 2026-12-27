@@ -9,12 +9,12 @@ TerrainLayer:
   m_Name: TL_forrest_ground_01
   m_DiffuseTexture: {fileID: 2800000, guid: a69f2b4be036f88439cd1e43f293398a, type: 3}
   m_NormalMapTexture: {fileID: 2800000, guid: e410ceea6e6a54c48acba7f94c5f59fd, type: 3}
-  m_MaskMapTexture: {fileID: 0}
+  m_MaskMapTexture: {fileID: 2800000, guid: e4af94e741ff19643aaee8f2c65b085c, type: 3}
   m_TileSize: {x: 11, y: 11}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}
   m_Metallic: 0
-  m_Smoothness: 0.15
+  m_Smoothness: 0.02
   m_NormalScale: 1
   m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
   m_DiffuseRemapMax: {x: 1, y: 1, z: 1, w: 1}
